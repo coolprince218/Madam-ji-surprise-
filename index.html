@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ek Secret Surprise ❤️</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;
+font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;
+background:radial-gradient(circle at top,#4b164c,#160d2c 65%);color:#fff;overflow:hidden}
+.card{width:min(92vw,440px);text-align:center;padding:30px 22px;border:1px solid #ffffff30;
+border-radius:28px;background:#ffffff12;backdrop-filter:blur(10px);box-shadow:0 20px 70px #0006}
+.small{letter-spacing:3px;color:#ffc6df;font-size:12px}.heart{border:0;background:none;color:#ff4f91;
+font-size:112px;line-height:1;cursor:pointer;filter:drop-shadow(0 0 22px #ff4f91aa);
+animation:pulse 1.2s infinite;margin:20px 0}
+@keyframes pulse{50%{transform:scale(1.14)}}
+h1{font-size:27px;margin:8px 0 12px;color:#ffd5e6}.hint{color:#f5c9dc;font-size:14px}
+#message{display:none;line-height:1.8;font-size:17px;margin-top:18px;color:#fff0f6}
+#message strong{color:#ffc1dc}.again{display:none;margin-top:18px;border:1px solid #ffc1dc;
+background:transparent;color:#fff;border-radius:30px;padding:10px 18px;font-size:14px}
+.float{position:fixed;pointer-events:none;animation:rise 2.4s ease-out forwards;font-size:24px}
+@keyframes rise{from{transform:translateY(0) scale(.7);opacity:1}to{transform:translateY(-85vh) scale(1.5);opacity:0}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="small">⚠️ PRIVATE SURPRISE MESSAGE ⚠️</div>
+  <h1>Madam Ji, aapke liye…</h1>
+  <button class="heart" id="heart" aria-label="Open surprise">❤️</button>
+  <div class="hint" id="hint">Surprise kholne ke liye dil par tap kijiye</div>
+  <div id="message">
+    <strong>Ek chhoti si baat…</strong><br>
+    Aapse naraz rehne ka haq hai,<br>
+    par mujhe aapko manana ka mauka bhi dijiye. 🥺<br><br>
+    Aapki ek smile mere liye bahut khaas hai.<br>
+    Galti hui ho toh dil se sorry.<br><br>
+    <strong>Ab toh maan jao Madam Ji! ❤️</strong><br>
+    Aap bahut special hain. 🌷
+  </div>
+  <button class="again" id="again">Dobara surprise dekhein ❤️</button>
+</main>
+<script>
+const heart=document.getElementById('heart'),msg=document.getElementById('message'),
+hint=document.getElementById('hint'),again=document.getElementById('again');
+function burst(){for(let i=0;i<22;i++){const e=document.createElement('span');e.className='float';
+e.textContent=['❤️','💗','💕','💖','🌸'][Math.floor(Math.random()*5)];
+e.style.left=(8+Math.random()*84)+'vw';e.style.top=(55+Math.random()*35)+'vh';
+e.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3000)}}
+heart.addEventListener('click',()=>{msg.style.display='block';hint.style.display='none';again.style.display='inline-block';heart.style.transform='scale(1.2)';burst()});
+again.addEventListener('click',()=>{msg.style.display='none';hint.style.display='block';again.style.display='none';heart.style.transform='';burst()});
+</script>
+</body></html>
